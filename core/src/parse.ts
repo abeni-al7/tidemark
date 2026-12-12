@@ -41,48 +41,61 @@ function parseJson(text: string): Record<string, unknown> | null {
 
 function fromJson(obj: Record<string, unknown>): Parsed {
   // One level of nesting is flattened ("http": {"status": 503} becomes http.status).
-  const fields = new Map<string, unknown>()
+  let nested = false
+  for (const k in obj) {
+    const v = obj[k]
+    if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
+      nested = true
+      break
+    }
+  }
+  if (!nested) return fromFields(obj)
+  const flat: Record<string, unknown> = Object.create(null)
   for (const [k, v] of Object.entries(obj)) {
     if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
-      for (const [k2, v2] of Object.entries(v as Record<string, unknown>)) fields.set(`${k}.${k2}`, v2)
-    } else fields.set(k, v)
+      for (const [k2, v2] of Object.entries(v as Record<string, unknown>)) flat[`${k}.${k2}`] = v2
+    } else flat[k] = v
   }
-  return fromFields(fields)
+  return fromFields(flat)
 }
 
-function fromFields(fields: Map<string, unknown>): Parsed {
+function fromFields(fields: Record<string, unknown>): Parsed {
   const pick = (keys: string[]) => {
-    for (const k of keys) if (fields.has(k)) return fields.get(k)
+    for (const k of keys) if (k in fields) return fields[k]
     return undefined
   }
   const rawMessage = pick(MESSAGE_KEYS)
-  const extra: string[] = []
-  for (const [k, v] of [...fields].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
-    if (SKIP.has(k) || extra.length >= MAX_FIELDS) continue
-    if (v === null || typeof v === 'object') continue
-    extra.push(`${k}=${String(v)}`)
+  let message = typeof rawMessage === 'string' ? rawMessage : rawMessage === undefined ? '' : String(rawMessage)
+  let extra = 0
+  // Fields keep the order the logger wrote them in, which is the same on every line.
+  for (const k in fields) {
+    if (SKIP.has(k) || extra >= MAX_FIELDS) continue
+    const v = fields[k]
+    if (v === null || v === undefined || typeof v === 'object') continue
+    message = message ? `${message} ${k}=${v}` : `${k}=${v}`
+    extra++
   }
-  const message = [typeof rawMessage === 'string' ? rawMessage : rawMessage === undefined ? '' : String(rawMessage), ...extra]
-    .filter(Boolean)
-    .join(' ')
   return { time: toTime(pick(TIME_KEYS)), level: toLevel(pick(LEVEL_KEYS)), message }
 }
 
 // logfmt: at least two key=value pairs and a msg or level key. Values may be quoted.
 const PAIR = /([A-Za-z_][\w.\-]*)=("(?:[^"\\]|\\.)*"|\S*)/g
 
-function parseLogfmt(text: string): Map<string, unknown> | null {
+function parseLogfmt(text: string): Record<string, unknown> | null {
   if (!text.includes('=')) return null
-  const fields = new Map<string, unknown>()
+  // Keys come from the log text: no prototype, so "__proto__" is just a key.
+  const fields: Record<string, unknown> = Object.create(null)
+  let size = 0
   let covered = 0
   for (const m of text.matchAll(PAIR)) {
     const raw = m[2]!
-    fields.set(m[1]!, raw.startsWith('"') ? raw.slice(1, -1).replace(/\\"/g, '"') : raw)
+    if (!(m[1]! in fields)) size++
+    fields[m[1]!] = raw.startsWith('"') ? raw.slice(1, -1).replace(/\\"/g, '"') : raw
     covered += m[0].length
   }
-  const keyed = ['msg', 'message', 'level', 'lvl'].some((k) => fields.has(k))
+  const keyed = ['msg', 'message', 'level', 'lvl'].some((k) => k in fields)
   // Mostly pairs, not prose that happens to contain an equals sign.
-  return fields.size >= 2 && keyed && covered >= text.replace(/\s+/g, '').length * 0.6 ? fields : null
+  return size >= 2 && keyed && covered >= text.replace(/\s+/g, '').length * 0.6 ? fields : null
 }
 
 // Plain text: a timestamp at the start (in one of the common shapes), then an
@@ -122,7 +135,13 @@ function fromPlain(text: string): Parsed {
 
 const MONTHS: Record<string, number> = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }
 
+const PLAIN_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/
+
 export function parseTimeText(s: string): number | null {
+  if (PLAIN_ISO.test(s)) {
+    const t = Date.parse(s)
+    return Number.isNaN(t) ? null : t
+  }
   const clf = /^(\d{2})\/([A-Z][a-z]{2})\/(\d{4}):(\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2})$/.exec(s)
   if (clf) {
     const [, d, mon, y, h, mi, se, sign, oh, om] = clf

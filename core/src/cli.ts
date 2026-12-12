@@ -14,6 +14,7 @@ import { KIND_WORDS, changed, count, headline, rate } from './format.ts'
 import { readLines } from './lines.ts'
 import { Miner, type Window } from './miner.ts'
 import { parseTimeText } from './parse.ts'
+import { forSharing } from './share.ts'
 import { summaryMarkdown } from './summary.ts'
 
 const FAIL_ON = ['new-error', 'new', 'error', 'change', 'never'] as const
@@ -63,7 +64,8 @@ async function main(argv: string[]): Promise<number> {
     return 2
   }
   const report = diff(miner, { split, labels: split === null ? [files[0]!, files[1]!] : ['Before', 'After'] })
-  if (format === 'json') console.log(JSON.stringify(report))
+  // JSON carries a few example lines per pattern, not every kept line.
+  if (format === 'json') console.log(JSON.stringify(forSharing(report, { examples: true })))
   else if (format === 'markdown') console.log(summaryMarkdown(report))
   else console.log(text(report))
   return failed(report, failOn) ? 1 : 0

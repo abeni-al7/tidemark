@@ -47,6 +47,12 @@ describe('reading lines', () => {
     expect(p.message).toBe('retrying payment attempt=2')
   })
 
+  it('treats __proto__ in a log line as an ordinary key', () => {
+    const p = parseLine('level=info msg="hello" __proto__=x constructor=y')
+    expect(p.message).toBe('hello __proto__=x constructor=y')
+    expect(({} as Record<string, unknown>).x).toBeUndefined()
+  })
+
   it('reads plain text with ISO, common log and syslog times', () => {
     expect(parseLine('2026-12-12 14:00:00,250 ERROR worker crashed').time).toBe(T0 + 250)
     expect(parseLine('2026-12-12 14:00:00,250 ERROR worker crashed').level).toBe('error')
