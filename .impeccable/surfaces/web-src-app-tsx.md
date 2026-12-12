@@ -1,0 +1,26 @@
+---
+version: 1
+slug: "web-src-app-tsx"
+primary_target: "web/src/App.tsx"
+related_targets: []
+---
+
+Scope: the Tidemark app (one page: load logs by drop, paste or example, as two files or one file split at a moment; the change notice listing patterns that are new, withdrawn, more or less frequent, or carrying new values; a pattern inspector; optional Gemini write-up; share link). Mode: Operate.
+Audience: backend and on-call engineers checking a deploy or a bad hour; platform engineers wiring the check into CI. Task: drop logs, read what changed, open a pattern to see its lines and values, copy or share the result.
+Constraints: light theme (laptop or large monitor during a deploy or incident review); WCAG 2.2 AA; change kinds never colour-only; keyboard-first list; reduced motion respected; files up to about 500 MB analysed in a worker with progress.
+Decision: the owner is away and asked for the work to continue ("use the default choices"); the assigned roll was taken without a decision page, as on the earlier projects. Grounded list, by resonance: bird count tally sheet, lab panel report, legislative blackline, railway timetable change notice (assigned, 4), seismograph drum record, tide table (the product's name taken literally), herbarium sheet. Challengers judged in-thread: all six declined (none beat the notice on audience identification or on clarity); each lends one discipline (raises below).
+First load: the bundled deploy example (real logs recorded from the demo service in examples/, version 1 then version 2, labelled as such) so the first viewport shows the product working.
+
+## Direction contract
+
+THESIS: A deploy is a timetable change. Log patterns are services; after the change some services are new, some are withdrawn, some run more or less often, and some call at stations they never called at before. Tidemark prints the change notice: what runs differently from 14:05. Refuses the log viewer's endless scroll of raw lines and the dashboard's wall of sparklines.
+
+OWN-WORLD: The public notice and timetable sheet. White notice stock on a cool platform-grey ground; the shell rail is the operator's deep timetable blue with white type. Tables in the timetable's column rhythm: tabular figures in strict right-aligned columns, hairline rules every row, reversed header bands (white on timetable blue). Change marks are printed words in boxed tabs: New, Withdrawn, More often, Less often, New values; the level (error, warn) is a separate red or amber square before the pattern. Overpass across the page (it descends from public road and transit signage): Overpass for interface and headings, its tabular figures for every count and rate; Overpass Mono only for the log text itself, the one place monospace is the content.
+
+STORY: The engineer drops before and after logs (or one file and picks the deploy moment), reads the notice header (how many patterns changed, the first new error by name), runs down the change list (errors first, new before withdrawn before rate changes), opens a pattern to see its slots and their values before and after and the lines behind it, then copies the notice as Markdown or shares a link.
+
+FIRST VIEWPORT: Blue rail: wordmark, Open logs (drop or paste, two files or one with a split), Examples menu, Share. Notice header strip: "Changes from <deploy time>", the two windows with line counts and durations, the volume timeline of both windows with the change moment as a vertical rule (in single-file mode the rule is draggable), and a one-line verdict. Left ~62%: the change list as a timetable table: level square, change mark, pattern text with slots shown as boxed placeholders, per-minute rate before and after in right-aligned columns, a small onset strip per row. Right ~38%: inspector with tabs Pattern (slots and their values before and after, timeline, example lines), Lines (every matching line, filterable), Explain (Gemini, the user's key).
+
+FORM: assigned direction, position 4 of 7 on my grounded list (railway timetable change notice). seed:fadade2ec426eea0. Signature move: the change rule. Every timeline on the page, the header's and each row's onset strip, shares one vertical rule at the change moment; in single-file mode dragging that rule re-splits the windows and the whole notice re-times live (rows enter and leave the New and Withdrawn groups as the rule passes them). Raise from the exposure record (declined): changes are graded on one fixed stepped ramp of five rate steps, never a free colour scale. Raise from the warm consumer app (declined): one action colour appears only on what can be pressed. Raise from the vertical feed (declined): the selected pattern owns the inspector and the next is one key away (j and k). Raise from the star atlas (declined): volume is shown on a fixed magnitude ramp, the same widths everywhere it appears. Raise from the ticket wallet (declined): nothing disappears, it is withdrawn: gone patterns stay listed, struck through with their last-seen time. Raise from airport wayfinding (declined): one message per line; the header's verdict names a single first thing to check.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

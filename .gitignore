@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log.gz
+.impeccable/review/
+.vercel/
