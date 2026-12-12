@@ -6,7 +6,7 @@ A short written reading of the notice helps ("the cache timeouts probably caused
 
 ## Decision
 
-The Explain tab sends the prompt straight from the browser to Google's Gemini API with a key the user pastes. The key is kept in sessionStorage, or localStorage when the user ticks "remember". The prompt holds the changed patterns (at most 25), their rates and the values of slots that take few values. Never log lines or high-variety values like ids. The model must cite patterns as [P1], [P2]; citations become buttons that open the pattern, and a citation that names no listed pattern is flagged under the answer.
+The Explain tab sends the prompt straight from the browser to Google's Gemini API with a key the user pastes. The key is kept in sessionStorage, or localStorage when the user ticks "remember". The prompt holds the changed patterns (at most 25), their rates, and the values of slots that hold at most eight distinct values. It never holds log lines, values from slots that vary line to line (ids, counters), or emails, IP addresses, UUIDs and hex ids, whatever their count. The model must cite patterns as [P1], [P2]; citations become buttons that open the pattern, and a citation that names no listed pattern is flagged under the answer.
 
 ## Consequences
 

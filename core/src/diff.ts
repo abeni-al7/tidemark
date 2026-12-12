@@ -193,7 +193,12 @@ function slotReport(p: PatternStats, position: number, tally: PatternStats['slot
   const before = values.filter((v) => v.before > 0)
   const totalBefore = before.reduce((n, v) => n + v.before, 0)
   // Ids and counters: many distinct values, most of them seen once or twice.
-  const varied = tally.other[0] + tally.other[1] > 0 || (before.length > 12 && before.length > totalBefore * 0.2)
+  // Judged on both windows, so a new pattern's ids count as varied too.
+  const total = values.reduce((n, v) => n + v.before + v.after, 0)
+  const varied =
+    tally.other[0] + tally.other[1] > 0 ||
+    (before.length > 12 && before.length > totalBefore * 0.2) ||
+    (values.length > 12 && values.length > total * 0.2)
   // A value is news only in a slot that holds a few known values (a status, a
   // host, a table), in a pattern seen often enough before. Times, durations and
   // ids take new values all the time.

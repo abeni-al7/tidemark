@@ -5,12 +5,14 @@
 import { KIND_WORDS, changed, rate, type Report } from '@tidemark/core'
 
 export const MAX_PATTERNS = 25
+// Slots whose values identify people or machines never go to Gemini.
+const PRIVATE_KINDS = new Set(['EMAIL', 'IP', 'UUID', 'HEX'])
 
 export function explainPrompt(r: Report): { prompt: string; ids: number[] } {
   const list = changed(r).slice(0, MAX_PATTERNS)
   const rows = list.map((p, i) => {
     const values = p.slots
-      .filter((s) => !s.varied && s.values.length)
+      .filter((s) => !s.varied && s.values.length > 0 && s.values.length <= 8 && !PRIVATE_KINDS.has(s.kind))
       .map((s) => `    slot ${s.name || s.kind}: ${s.values.slice(0, 8).map((v) => `${v.value} (${v.before} before, ${v.after} after${v.before === 0 ? ', new' : ''})`).join('; ')}`)
     return [`[P${i + 1}] ${p.level} | ${KIND_WORDS[p.kind]} | ${rate(p.rates[0], r.unit)} before, ${rate(p.rates[1], r.unit)} after | ${p.template}`, ...values].join('\n')
   })
