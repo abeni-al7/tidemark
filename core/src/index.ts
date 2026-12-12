@@ -4,6 +4,8 @@ export { Drain, DEFAULT_DRAIN, type DrainOptions, type Cluster } from './drain.t
 export { Miner, MAX_VALUES, type PatternStats, type WindowStats, type Window } from './miner.ts'
 export {
   diff,
+  preview,
+  type Preview,
   binomialTwoSided,
   BUCKETS,
   type Report,

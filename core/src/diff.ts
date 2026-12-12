@@ -44,8 +44,8 @@ export interface PatternReport {
   // 0 steady, +1 more, +2 new or four times or more.
   step: -2 | -1 | 0 | 1 | 2
   slots: SlotReport[]
-  // Lines per timeline bucket in each window.
-  timeline: [number[], number[]]
+  // Lines per bucket on the report's shared axis (see Report.cut).
+  timeline: number[]
   examples: [string[], string[]]
   lines: [string[], string[]]
   firstSeen: [number | null, number | null]
@@ -67,13 +67,17 @@ export interface Report {
   windows: [WindowReport, WindowReport]
   // When one file was split at a moment, that moment (ms since the epoch).
   split: number | null
-  // Lines per bucket across all patterns, for the header's volume timeline.
-  volume: [number[], number[]]
+  // Lines per bucket across all patterns, on the shared axis.
+  volume: number[]
+  // Where the change falls on the shared axis, from 0 to 1. Two files sit side
+  // by side (cut 0.5); one split file runs on one clock from its first line to
+  // its last, so the cut is wherever the split moment falls.
+  cut: number
   patterns: PatternReport[]
   summary: Record<ChangeKind, number>
 }
 
-export const BUCKETS = 40
+export const BUCKETS = 80
 const SIGNIFICANT = 0.001
 const RATIO = 2
 
@@ -96,33 +100,28 @@ export function diff(miner: Miner, opts: DiffOptions = {}): Report {
     }
   }) as [WindowReport, WindowReport]
 
-  const timelines = timelinesOf(miner, unit)
+  const timelines = timelinesOf(miner, unit, split)
   const patterns = miner.patterns.map((p) => patternReport(p, windows, timelines.byPattern.get(p.id)))
   patterns.sort(rank)
   const summary: Record<ChangeKind, number> = { new: 0, values: 0, withdrawn: 0, more: 0, less: 0, steady: 0, rare: 0 }
   for (const p of patterns) summary[p.kind]++
-  return { version: 1, unit, windows, split, volume: timelines.volume, patterns, summary }
+  return { version: 1, unit, windows, split, volume: timelines.volume, cut: timelines.cut, patterns, summary }
 }
 
-function patternReport(p: PatternStats, windows: [WindowReport, WindowReport], timeline?: [number[], number[]]): PatternReport {
-  const [a, b] = p.counts
-  const [ea, eb] = [windows[0].exposure, windows[1].exposure]
-  const rates: [number, number] = [ea > 0 ? a / ea : 0, eb > 0 ? b / eb : 0]
-  const p0 = ea + eb > 0 ? eb / (ea + eb) : 0.5
-  const pValue = binomialTwoSided(b, a + b, p0)
+function patternReport(p: PatternStats, windows: [WindowReport, WindowReport], timeline?: number[]): PatternReport {
   const slots = [...p.slots].sort(([x], [y]) => x - y).map(([position, tally]) => slotReport(p, position, tally))
-  const kind = kindOf(a, b, p0, pValue, rates, slots)
+  const { rates, p: pValue, kind } = judge(p.counts, [windows[0].exposure, windows[1].exposure], slots.some((s) => s.fresh.length > 0))
   return {
     id: p.id,
     template: p.template.join(' '),
     level: levelOf(p.levels),
-    counts: [a, b],
+    counts: p.counts,
     rates,
     p: pValue,
     kind,
     step: stepOf(kind, rates),
     slots,
-    timeline: timeline ?? [new Array(BUCKETS).fill(0), new Array(BUCKETS).fill(0)],
+    timeline: timeline ?? new Array(BUCKETS).fill(0),
     examples: p.examples,
     lines: p.lines,
     firstSeen: p.firstSeen,
@@ -130,7 +129,17 @@ function patternReport(p: PatternStats, windows: [WindowReport, WindowReport], t
   }
 }
 
-function kindOf(a: number, b: number, p0: number, p: number, rates: [number, number], slots: SlotReport[]): ChangeKind {
+// Rates, the p-value and the kind of change for one pattern's counts.
+function judge(counts: [number, number], exposure: [number, number], freshValues: boolean) {
+  const [a, b] = counts
+  const [ea, eb] = exposure
+  const rates: [number, number] = [ea > 0 ? a / ea : 0, eb > 0 ? b / eb : 0]
+  const p0 = ea + eb > 0 ? eb / (ea + eb) : 0.5
+  const p = binomialTwoSided(b, a + b, p0)
+  return { rates, p, kind: kindOf(a, b, p0, p, rates, freshValues) }
+}
+
+function kindOf(a: number, b: number, p0: number, p: number, rates: [number, number], freshValues: boolean): ChangeKind {
   if (a === 0) return 'new'
   if (b === 0) {
     // Gone only means something when the after window should have had a few.
@@ -139,8 +148,31 @@ function kindOf(a: number, b: number, p0: number, p: number, rates: [number, num
   const ratio = rates[0] > 0 ? rates[1] / rates[0] : Infinity
   if (p < SIGNIFICANT && ratio >= RATIO) return 'more'
   if (p < SIGNIFICANT && ratio <= 1 / RATIO) return 'less'
-  if (a >= 10 && slots.some((s) => s.fresh.length)) return 'values'
+  if (a >= 10 && freshValues) return 'values'
   return 'steady'
+}
+
+export interface Preview {
+  id: number
+  counts: [number, number]
+  rates: [number, number]
+  kind: ChangeKind
+  step: PatternReport['step']
+}
+
+// What a split file's patterns would look like split at another moment: counts,
+// rates and kinds only, from the lines already mined. Slot values need the
+// lines mined again with the new split (a "values" change shows as steady).
+export function preview(miner: Miner, split: number): Preview[] {
+  const start = miner.windows[0].start ?? miner.windows[1].start ?? split
+  const end = miner.windows[1].end ?? miner.windows[0].end ?? split
+  const exposure: [number, number] = [Math.max((split - start) / 60_000, 1 / 60), Math.max((end - split) / 60_000, 1 / 60)]
+  const out: Preview[] = []
+  for (const [id, counts] of miner.countsAt(split)) {
+    const { rates, kind } = judge(counts, exposure, false)
+    out.push({ id, counts, rates, kind, step: stepOf(kind, rates) })
+  }
+  return out
 }
 
 function stepOf(kind: ChangeKind, rates: [number, number]): PatternReport['step'] {
@@ -222,9 +254,16 @@ function exposureOf(miner: Miner, w: Window, unit: Unit, split: number | null): 
   return Math.max((ws.end! - ws.start!) / 60_000, 1 / 60)
 }
 
-function timelinesOf(miner: Miner, unit: Unit) {
-  const byPattern = new Map<number, [number[], number[]]>()
-  const volume: [number[], number[]] = [new Array(BUCKETS).fill(0), new Array(BUCKETS).fill(0)]
+// Every timeline shares one axis of BUCKETS buckets. Two files sit side by
+// side, each on its own half; a split file runs on one clock.
+function timelinesOf(miner: Miner, unit: Unit, split: number | null) {
+  const byPattern = new Map<number, number[]>()
+  const volume = new Array<number>(BUCKETS).fill(0)
+  const [w0, w1] = miner.windows
+  const oneClock = split !== null && unit === 'minute'
+  const start = oneClock ? (w0.start ?? w1.start!) : 0
+  const end = oneClock ? (w1.end ?? w0.end!) : 0
+  const half = BUCKETS / 2
   for (const w of [0, 1] as const) {
     const { ids, times } = miner.lineData(w)
     const ws = miner.windows[w]
@@ -232,15 +271,23 @@ function timelinesOf(miner: Miner, unit: Unit) {
     const span = byTime ? ws.end! - ws.start! : Math.max(ids.length, 1)
     for (let i = 0; i < ids.length; i++) {
       const t = times[i]!
-      const x = byTime ? (Number.isNaN(t) ? 0 : t - ws.start!) : i
-      const bucket = Math.min(BUCKETS - 1, Math.max(0, Math.floor((x / span) * BUCKETS)))
+      let bucket: number
+      if (oneClock) {
+        if (Number.isNaN(t)) continue
+        bucket = Math.floor(((t - start) / Math.max(end - start, 1)) * BUCKETS)
+      } else {
+        const x = byTime ? (Number.isNaN(t) ? 0 : t - ws.start!) : i
+        bucket = w * half + Math.min(half - 1, Math.floor((x / span) * half))
+      }
+      bucket = Math.min(BUCKETS - 1, Math.max(0, bucket))
       let tl = byPattern.get(ids[i]!)
-      if (!tl) byPattern.set(ids[i]!, (tl = [new Array(BUCKETS).fill(0), new Array(BUCKETS).fill(0)]))
-      tl[w][bucket]!++
-      volume[w][bucket]!++
+      if (!tl) byPattern.set(ids[i]!, (tl = new Array<number>(BUCKETS).fill(0)))
+      tl[bucket]!++
+      volume[bucket]!++
     }
   }
-  return { byPattern, volume }
+  const cut = oneClock ? Math.min(1, Math.max(0, (split! - start) / Math.max(end - start, 1))) : 0.5
+  return { byPattern, volume, cut }
 }
 
 // ---- statistics

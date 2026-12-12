@@ -7,6 +7,7 @@ import {
   forSharing,
   maskToken,
   parseLine,
+  preview,
   readLines,
   ReportError,
   slotValue,
@@ -164,6 +165,30 @@ describe('patterns and the diff', () => {
     expect(find(r, 'boom').kind).toBe('new')
     const later = m.countsAt(T0 + 15 * 60_000)
     expect(later.get(find(r, 'boom').id)).toEqual([10, 10])
+    // One clock: the cut sits where the split falls between the first and last line.
+    expect(r.cut).toBeCloseTo(10 / 19.875, 2)
+    expect(r.volume.reduce((a, b) => a + b, 0)).toBe(140)
+  })
+
+  it('previews a split at another moment without mining again', () => {
+    const split = T0 + 10 * 60_000
+    const m = new Miner({ split })
+    for (const l of [...lines(100, 20, 0, steady), ...lines(40, 5, 15, (i) => `ERROR boom ${i}`)]) m.add(l)
+    const id = diff(m, { split }).patterns.find((p) => p.template.includes('boom'))!.id
+    // Split late enough and the errors were already there before it.
+    const late = preview(m, T0 + 17 * 60_000).find((p) => p.id === id)!
+    expect(late.counts[0]).toBeGreaterThan(0)
+    expect(late.kind).not.toBe('new')
+    const early = preview(m, split).find((p) => p.id === id)!
+    expect(early.kind).toBe('new')
+    expect(early.step).toBe(2)
+  })
+
+  it('puts two files side by side on the shared axis', () => {
+    const r = run(lines(40, 10, 0, steady), lines(40, 10, 20, steady))
+    expect(r.cut).toBe(0.5)
+    expect(r.volume.slice(0, 40).reduce((a, b) => a + b, 0)).toBe(40)
+    expect(r.volume.slice(40).reduce((a, b) => a + b, 0)).toBe(40)
   })
 
   it('uses lines, not minutes, when the logs carry no times', () => {

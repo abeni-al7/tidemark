@@ -68,12 +68,14 @@ export function checkReport(input: unknown): Report {
       exposure: num(o.exposure, `windows[${i}].exposure`),
     }
   }) as Report['windows']
-  const volume = pair(r.volume, 'report.volume', (v, at) => numbers(v, at, BUCKETS))
+  const volume = numbers(r.volume, 'report.volume', BUCKETS)
+  const cut = num(r.cut, 'report.cut')
+  if (cut < 0 || cut > 1) fail('report.cut')
   const patterns = arr(r.patterns, 'report.patterns', 0, L.patterns).map((p, i) => pattern(p, `patterns[${i}]`))
   const summary = obj(r.summary, 'report.summary')
   const counts = {} as Record<ChangeKind, number>
   for (const k of KINDS) counts[k] = num(summary[k], `summary.${k}`)
-  return { version: 1, unit, windows, split: nullableNum(r.split, 'report.split'), volume, patterns, summary: counts }
+  return { version: 1, unit, windows, split: nullableNum(r.split, 'report.split'), volume, cut, patterns, summary: counts }
 }
 
 function pattern(input: unknown, at: string): PatternReport {
@@ -95,7 +97,7 @@ function pattern(input: unknown, at: string): PatternReport {
     kind,
     step: step as PatternReport['step'],
     slots: arr(p.slots, `${at}.slots`, 0, L.slotsPerPattern).map((s, i) => slot(s, `${at}.slots[${i}]`)),
-    timeline: pair(p.timeline, `${at}.timeline`, (v, a) => numbers(v, a, BUCKETS)),
+    timeline: numbers(p.timeline, `${at}.timeline`, BUCKETS),
     examples: pair(p.examples, `${at}.examples`, (v, a) => arr(v, a, 0, L.examplesPerWindow).map((s, i) => str(s, `${a}[${i}]`, L.example + 1))),
     lines: [[], []],
     firstSeen: pair(p.firstSeen, `${at}.firstSeen`, nullableNum),
