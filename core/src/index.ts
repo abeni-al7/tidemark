@@ -17,4 +17,4 @@ export {
 export { KIND_WORDS, changed, clock, count, duration, headline, rate, ratio } from './format.ts'
 export { summaryMarkdown } from './summary.ts'
 export { readLines } from './lines.ts'
-export { forSharing, checkReport, ReportError } from './share.ts'
+export { forSharing, checkReport, ReportError, SHARE_LIMITS } from './share.ts'
