@@ -109,6 +109,7 @@ function slot(input: unknown, at: string): SlotReport {
   return {
     position: num(s.position, `${at}.position`),
     kind: str(s.kind, `${at}.kind`, 16),
+    name: str(s.name, `${at}.name`, 64),
     values: arr(s.values, `${at}.values`, 0, L.valuesPerSlot).map((v, i) => {
       const o = obj(v, `${at}.values[${i}]`)
       return { value: str(o.value, `${at}.values[${i}].value`, L.value), before: num(o.before, `${at}.values[${i}].before`), after: num(o.after, `${at}.values[${i}].after`) }

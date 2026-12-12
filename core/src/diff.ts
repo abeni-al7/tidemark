@@ -20,6 +20,8 @@ export interface SlotReport {
   position: number
   // The mask the slot came from (NUM, IP, DUR ...) or "value" for a wildcard.
   kind: string
+  // The key in front of the slot ("status" in status=<NUM>), or "".
+  name: string
   values: SlotValue[]
   other: [number, number]
   // Too many distinct values to compare (ids, counters): not checked for new values.
@@ -160,8 +162,14 @@ function slotReport(p: PatternStats, position: number, tally: PatternStats['slot
   const totalBefore = before.reduce((n, v) => n + v.before, 0)
   // Ids and counters: many distinct values, most of them seen once or twice.
   const varied = tally.other[0] + tally.other[1] > 0 || (before.length > 12 && before.length > totalBefore * 0.2)
-  const fresh = varied ? [] : values.filter((v) => v.before === 0 && v.after > 0).map((v) => v.value)
-  return { position, kind: mask ? mask.slice(1, -1) : 'value', values, other: tally.other, varied, fresh }
+  // A value is news only in a slot that holds a few known values (a status, a
+  // host, a table), in a pattern seen often enough before. Times, durations and
+  // ids take new values all the time.
+  const continuous = mask === '<DUR>' || mask === '<TIME>' || mask === '<UUID>' || mask === '<HEX>'
+  const categorical = !varied && !continuous && before.length <= (mask === '<NUM>' ? 8 : 24)
+  const fresh = categorical && p.counts[0] >= 10 ? values.filter((v) => v.before === 0 && v.after > 0).map((v) => v.value) : []
+  const name = /^([A-Za-z_][\w.-]*)[=:]</.exec(token)?.[1] ?? ''
+  return { position, kind: mask ? mask.slice(1, -1) : 'value', name, values, other: tally.other, varied, fresh }
 }
 
 function levelOf(levels: Record<Level, number>): Level {

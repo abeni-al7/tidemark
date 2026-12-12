@@ -70,7 +70,7 @@ export function maskToken(token: string): string {
 }
 
 // A template token varies when it is a wildcard or holds a mask.
-const HAS_MASK = /<(?:TIME|UUID|EMAIL|IP|HEX|DUR|NUM)>/
+const HAS_MASK = /<(?:TIME|UUID|EMAIL|IP|HEX|DUR|NUM|\*)>/
 
 export function isVariable(token: string): boolean {
   return token === WILDCARD || (token.includes('<') && HAS_MASK.test(token))

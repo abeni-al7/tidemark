@@ -64,10 +64,11 @@ export class Drain {
       const generalised: Added['generalised'] = []
       for (let i = 0; i < tokens.length; i++) {
         const t = best.template[i]!
-        if (t !== WILDCARD && t !== tokens[i]) {
-          generalised.push({ position: i, previous: t })
-          best.template[i] = WILDCARD
-        }
+        if (t === WILDCARD || t === tokens[i] || keyedMatch(t, tokens[i]!)) continue
+        generalised.push({ position: i, previous: t })
+        // key=a and key=b become key=<*>, so the slot keeps its name.
+        const key = sharedKey(t, tokens[i]!)
+        best.template[i] = key ? `${key}${WILDCARD}` : WILDCARD
       }
       return { cluster: best, created: false, generalised }
     }
@@ -105,8 +106,21 @@ function similarity(template: string[], tokens: string[]): [number, number] {
   let equal = 0
   let params = 0
   for (let i = 0; i < tokens.length; i++) {
-    if (template[i] === WILDCARD) params++
-    else if (template[i] === tokens[i]) equal++
+    const t = template[i]!
+    if (t === WILDCARD || keyedMatch(t, tokens[i]!)) params++
+    else if (t === tokens[i]) equal++
   }
   return [tokens.length ? equal / tokens.length : 1, params]
+}
+
+const KEY = /^[A-Za-z_][\w.-]*[=:]/
+
+// "route=<*>" in a template stands for any token starting "route=".
+function keyedMatch(template: string, token: string): boolean {
+  return template.endsWith(WILDCARD) && template.length > WILDCARD.length && token.startsWith(template.slice(0, -WILDCARD.length))
+}
+
+function sharedKey(a: string, b: string): string | null {
+  const ka = KEY.exec(a)?.[0]
+  return ka && b.startsWith(ka) ? ka : null
 }
