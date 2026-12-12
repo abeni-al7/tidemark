@@ -1,0 +1,62 @@
+/* Tidemark: the timetable change notice. White notice stock on a cool platform
+   grey, the operator's timetable blue for the rail and the table head bands,
+   and one signal yellow for whatever can be pressed. */
+
+:root {
+  /* Ground and stock */
+  --platform: #e3e7eb;       /* the platform: cool grey ground */
+  --platform-2: #d6dce1;     /* a recessed strip of the same grey */
+  --stock: #ffffff;          /* notice paper */
+  --rule: #c5cdd5;           /* the hairline between rows */
+  --rule-soft: #e6eaee;
+
+  /* The operator's blue */
+  --blue: #123a6b;           /* rail and head bands: 11.4:1 with white */
+  --blue-2: #1d4f8c;         /* a lighter band, for hover on the rail */
+  --blue-ink: #ffffff;
+  --blue-ink-2: #c9d6e6;     /* secondary text on the blue: 7.7:1 */
+  --blue-tint: #e8eef6;      /* the selected row */
+
+  /* Ink */
+  --ink: #111a24;
+  --ink-2: #3c4856;          /* 9.3:1 on stock */
+  --ink-3: #5a6573;          /* 5.9:1 on stock, 4.8:1 on platform */
+
+  /* Action: only on what can be pressed */
+  --signal: #ffc61a;
+  --signal-edge: #9a7200;    /* its printed edge, 4.4:1 on stock */
+  --signal-hover: #ffd54d;
+
+  /* Levels: a square before the pattern, with the level written beside it */
+  --error: #c42430;          /* 5.8:1 on stock */
+  --warn: #b26b00;           /* 4.2:1 on stock: a square, never body text */
+
+  /* The fixed five-step change ramp, from withdrawn to new. Strong steps draw
+     bars after the change (3:1 or more on stock); tints fill the change marks. */
+  --step-n2: #1c5c96;
+  --step-n1: #4f8bc0;
+  --step-0: #8592a0;
+  --step-p1: #c96a1e;
+  --step-p2: #b2361c;
+  --tint-n2: #d6e5f3;
+  --tint-n1: #e9f1f9;
+  --tint-p1: #fbe9d8;
+  --tint-p2: #f6d9d1;
+
+  /* Bars before the change */
+  --bar: #b4bdc6;
+
+  /* Type */
+  --font: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+  --font-log: 'Overpass Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --text--1: 0.8125rem;
+  --text-0: 0.9375rem;
+  --text-1: 1.0625rem;
+  --text-2: 1.375rem;
+  --text-3: 2rem;
+
+  --radius: 3px;
+  --row: 34px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
