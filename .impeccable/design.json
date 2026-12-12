@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T09:50:59+00:00",
+  "title": "Design System: Tidemark",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Timetable Blue",
+        "canonical": "#123a6b",
+        "cssVar": "--blue",
+        "tonalRamp": [
+          "#010b1e",
+          "#0f2542",
+          "#254369",
+          "#3d6393",
+          "#5e84b7",
+          "#86a7d4",
+          "#afccf1",
+          "#daf1ff"
+        ]
+      },
+      "blue-2": {
+        "role": "primary",
+        "displayName": "Rail Hover Blue",
+        "canonical": "#1d4f8c",
+        "cssVar": "--blue-2",
+        "tonalRamp": [
+          "#000a22",
+          "#082547",
+          "#1e4270",
+          "#35629c",
+          "#5684c1",
+          "#7fa8dd",
+          "#aaccf9",
+          "#d6f1ff"
+        ]
+      },
+      "blue-ink": {
+        "role": "primary",
+        "displayName": "Band Ink",
+        "canonical": "#ffffff",
+        "cssVar": "--blue-ink",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "blue-ink-2": {
+        "role": "primary",
+        "displayName": "Band Ink Soft",
+        "canonical": "#c9d6e6",
+        "cssVar": "--blue-ink-2",
+        "tonalRamp": [
+          "#080b11",
+          "#1f262d",
+          "#3b434d",
+          "#58626f",
+          "#788391",
+          "#9ca6b2",
+          "#c2cad4",
+          "#e9eff7"
+        ]
+      },
+      "blue-tint": {
+        "role": "primary",
+        "displayName": "Selected Tint",
+        "canonical": "#e8eef6",
+        "cssVar": "--blue-tint",
+        "tonalRamp": [
+          "#090b0e",
+          "#222529",
+          "#3f4247",
+          "#5d6268",
+          "#7e8389",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceff3"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffc61a",
+        "cssVar": "--signal",
+        "tonalRamp": [
+          "#1a0500",
+          "#3b1d00",
+          "#603900",
+          "#875700",
+          "#ab7900",
+          "#c99f2d",
+          "#e8c573",
+          "#ffecae"
+        ]
+      },
+      "signal-edge": {
+        "role": "secondary",
+        "displayName": "Signal Edge",
+        "canonical": "#9a7200",
+        "cssVar": "--signal-edge",
+        "tonalRamp": [
+          "#160700",
+          "#362000",
+          "#593c00",
+          "#7e5a00",
+          "#a17c26",
+          "#c0a05f",
+          "#e0c691",
+          "#ffecc3"
+        ]
+      },
+      "signal-hover": {
+        "role": "secondary",
+        "displayName": "Signal Hover",
+        "canonical": "#ffd54d",
+        "cssVar": "--signal-hover",
+        "tonalRamp": [
+          "#170700",
+          "#372000",
+          "#5a3d00",
+          "#7f5b00",
+          "#a27d00",
+          "#c1a23f",
+          "#e1c77c",
+          "#ffeeb4"
+        ]
+      },
+      "step-n2": {
+        "role": "tertiary",
+        "displayName": "Withdrawn Teal",
+        "canonical": "#0f6b6b",
+        "cssVar": "--step-n2",
+        "tonalRamp": [
+          "#001010",
+          "#002c2c",
+          "#094c4c",
+          "#226e6e",
+          "#489090",
+          "#77b1b1",
+          "#a4d4d3",
+          "#d2f7f6"
+        ]
+      },
+      "step-n1": {
+        "role": "tertiary",
+        "displayName": "Less Teal",
+        "canonical": "#3f9a9a",
+        "cssVar": "--step-n1",
+        "tonalRamp": [
+          "#001011",
+          "#002d2d",
+          "#004d4d",
+          "#136f6f",
+          "#3f9191",
+          "#71b3b2",
+          "#a0d5d4",
+          "#cff8f7"
+        ]
+      },
+      "step-0": {
+        "role": "tertiary",
+        "displayName": "Steady Grey",
+        "canonical": "#8592a0",
+        "cssVar": "--step-0",
+        "tonalRamp": [
+          "#070c10",
+          "#1f262d",
+          "#3a434d",
+          "#57636f",
+          "#788490",
+          "#9ca6b2",
+          "#c1cad4",
+          "#e8eff7"
+        ]
+      },
+      "step-p1": {
+        "role": "tertiary",
+        "displayName": "More Violet",
+        "canonical": "#8a63c2",
+        "cssVar": "--step-p1",
+        "tonalRamp": [
+          "#110223",
+          "#2d164a",
+          "#4d3074",
+          "#6f4ba0",
+          "#906dc5",
+          "#b194e1",
+          "#d3bcfc",
+          "#f6e4ff"
+        ]
+      },
+      "step-p2": {
+        "role": "tertiary",
+        "displayName": "New Violet",
+        "canonical": "#5b2a91",
+        "cssVar": "--step-p2",
+        "tonalRamp": [
+          "#120026",
+          "#2f134e",
+          "#4f2c79",
+          "#7147a7",
+          "#936acc",
+          "#b391e7",
+          "#d5baff",
+          "#f7e3ff"
+        ]
+      },
+      "tint-n2": {
+        "role": "tertiary",
+        "displayName": "Withdrawn Tint",
+        "canonical": "#dbefef",
+        "cssVar": "--tint-n2",
+        "tonalRamp": [
+          "#060d0d",
+          "#1e2727",
+          "#384545",
+          "#556565",
+          "#758686",
+          "#9aa8a8",
+          "#c0cccc",
+          "#e7f1f1"
+        ]
+      },
+      "tint-n1": {
+        "role": "tertiary",
+        "displayName": "Less Tint",
+        "canonical": "#edf7f7",
+        "cssVar": "--tint-n1",
+        "tonalRamp": [
+          "#090c0c",
+          "#212626",
+          "#3d4343",
+          "#5b6363",
+          "#7c8484",
+          "#9fa7a7",
+          "#c4caca",
+          "#ebf0f0"
+        ]
+      },
+      "tint-p1": {
+        "role": "tertiary",
+        "displayName": "More Tint",
+        "canonical": "#f6f1fb",
+        "cssVar": "--tint-p1",
+        "tonalRamp": [
+          "#0c0a0d",
+          "#262428",
+          "#444047",
+          "#635f67",
+          "#848089",
+          "#a7a3aa",
+          "#cbc8ce",
+          "#f0edf2"
+        ]
+      },
+      "tint-p2": {
+        "role": "tertiary",
+        "displayName": "New Tint",
+        "canonical": "#ece3f7",
+        "cssVar": "--tint-p2",
+        "tonalRamp": [
+          "#0d0a10",
+          "#27232c",
+          "#453f4c",
+          "#655e6d",
+          "#867f8f",
+          "#a8a2b0",
+          "#ccc6d3",
+          "#f1ecf6"
+        ]
+      },
+      "bar": {
+        "role": "tertiary",
+        "displayName": "Before Bar",
+        "canonical": "#b4bdc6",
+        "cssVar": "--bar",
+        "tonalRamp": [
+          "#090b0e",
+          "#21262a",
+          "#3d4349",
+          "#5b626a",
+          "#7c838b",
+          "#9fa6ad",
+          "#c4cad0",
+          "#eaeff4"
+        ]
+      },
+      "error": {
+        "role": "level",
+        "displayName": "Error Red",
+        "canonical": "#c42430",
+        "cssVar": "--error",
+        "tonalRamp": [
+          "#270000",
+          "#520002",
+          "#800215",
+          "#b11f2a",
+          "#d9494b",
+          "#f57b76",
+          "#ffa8a2",
+          "#ffd6d0"
+        ]
+      },
+      "warn": {
+        "role": "level",
+        "displayName": "Warn Amber",
+        "canonical": "#b26b00",
+        "cssVar": "--warn",
+        "tonalRamp": [
+          "#1c0300",
+          "#3f1900",
+          "#663300",
+          "#8f5000",
+          "#b37121",
+          "#d1985c",
+          "#efbf8f",
+          "#ffe7c1"
+        ]
+      },
+      "info": {
+        "role": "level",
+        "displayName": "Info Grey",
+        "canonical": "#6b7684",
+        "cssVar": "--info",
+        "tonalRamp": [
+          "#080b10",
+          "#20262d",
+          "#3b434d",
+          "#58626f",
+          "#798391",
+          "#9da6b2",
+          "#c2cad4",
+          "#e9eff7"
+        ]
+      },
+      "platform": {
+        "role": "neutral",
+        "displayName": "Platform",
+        "canonical": "#e3e7eb",
+        "cssVar": "--platform",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232527",
+          "#404245",
+          "#5e6265",
+          "#7f8386",
+          "#a2a5a8",
+          "#c7c9cc",
+          "#edeff1"
+        ]
+      },
+      "platform-2": {
+        "role": "neutral",
+        "displayName": "Platform Recess",
+        "canonical": "#d6dce1",
+        "cssVar": "--platform-2",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4246",
+          "#5d6266",
+          "#7e8387",
+          "#a1a6a9",
+          "#c6cacd",
+          "#eceff1"
+        ]
+      },
+      "stock": {
+        "role": "neutral",
+        "displayName": "Notice Stock",
+        "canonical": "#ffffff",
+        "cssVar": "--stock",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c5cdd5",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#090b0e",
+          "#222629",
+          "#3d4348",
+          "#5c6269",
+          "#7c838a",
+          "#a0a6ac",
+          "#c5cacf",
+          "#ebeff3"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "#e6eaee",
+        "cssVar": "--rule-soft",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232527",
+          "#404245",
+          "#5e6265",
+          "#7f8386",
+          "#a2a5a8",
+          "#c7c9cc",
+          "#edeff1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111a24",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#080c10",
+          "#20262c",
+          "#3b434c",
+          "#58626e",
+          "#798490",
+          "#9da6b1",
+          "#c2cad3",
+          "#e9eff6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#3c4856",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#070c11",
+          "#1f262e",
+          "#3a434e",
+          "#576270",
+          "#778492",
+          "#9ba6b3",
+          "#c1cad5",
+          "#e8eff8"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#5a6573",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#080b11",
+          "#20262d",
+          "#3b434d",
+          "#58626f",
+          "#798391",
+          "#9da6b2",
+          "#c2cad4",
+          "#e9eff7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Notice Title",
+        "purpose": "The notice title, once per page; headline size below 640px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Failure title and the drop-anywhere veil."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings, empty-list head, reading status, the date beside the notice title (600, ink-3)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All interface prose, tabular figures on."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table heads, window labels, hints, facts; 800 for divider rows and inspector sub-heads."
+      },
+      "mark": {
+        "displayName": "Mark",
+        "purpose": "Boxed change words; kbd keys and slot boxes at 600."
+      },
+      "log": {
+        "displayName": "Log",
+        "purpose": "Text that came out of a log only: 0.875rem in the list, 0.9375rem in the inspector head, 0.75rem in example lines."
+      }
+    },
+    "magnitudeRamp": {
+      "unit": "per minute",
+      "bands": [
+        "<1",
+        "1+",
+        "10+",
+        "100+",
+        "1k+"
+      ],
+      "widthsPx": [
+        0,
+        4,
+        10,
+        18,
+        28,
+        40
+      ],
+      "height": "3px",
+      "color": "--ink-3"
+    },
+    "timelines": {
+      "beforeBar": "--bar",
+      "afterBar": "row ramp step",
+      "rule": "2px --ink",
+      "ruleGap": "6px --stock",
+      "barTopInset": "4px",
+      "heights": {
+        "header": "56px",
+        "inspector": "64px",
+        "row": "24px",
+        "inlineRow": "22px"
+      },
+      "grip": "14x18px --blue with 2px inset --signal ring; swaps on hover and focus"
+    },
+    "shadows": [
+      {
+        "name": "menu-lift",
+        "value": "0 10px 28px rgb(17 26 36 / 0.18), 0 2px 6px rgb(17 26 36 / 0.08)",
+        "purpose": "The Examples menu."
+      },
+      {
+        "name": "strip-drop",
+        "value": "0 8px 18px rgb(17 26 36 / 0.08)",
+        "purpose": "Open and share panels under the rail."
+      },
+      {
+        "name": "grip-ring",
+        "value": "inset 0 0 0 2px var(--signal)",
+        "purpose": "The change rule grip; blue ring on hover and focus."
+      }
+    ],
+    "overlays": [
+      {
+        "name": "drop-veil",
+        "value": "rgb(18 58 107 / 0.86)",
+        "purpose": "Whole-page veil while files are dragged over the window, with a 2px dashed signal frame."
+      }
+    ],
+    "focus": {
+      "onStock": "2px solid --blue, 2px offset",
+      "onBlue": "2px solid --signal"
+    },
+    "motion": [
+      {
+        "name": "meter",
+        "value": "transform 120ms linear",
+        "purpose": "The read progress meter; the only transition in the build."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; animation: none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1200px",
+        "purpose": "Page scrolls as one; inspector below the list."
+      },
+      {
+        "name": "header-single",
+        "value": "980px",
+        "purpose": "Header one column; onset column becomes an inline strip; drop zones stack."
+      },
+      {
+        "name": "phone",
+        "value": "640px",
+        "purpose": "Rail icons only; Before column hidden with was N under the after rate; magnitude key hidden."
+      },
+      {
+        "name": "narrow",
+        "value": "420px",
+        "purpose": "Wordmark hidden; sheet edge to edge; menu fixed full width."
+      }
+    ],
+    "layout": {
+      "rail": "56px",
+      "sheetInset": "12px",
+      "bodySplit": "62fr 38fr",
+      "headerSplit": "1fr 1.3fr",
+      "controlHeight": "36px",
+      "toolHeight": "32px",
+      "tabHeight": "40px"
+    }
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "The one signal-yellow action in a surface: Share, Compare, Make link, Explain these changes.",
+      "html": "<button class=\"ds-action\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg>Share</button>",
+      "css": ".ds-action{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 16px;border:1px solid var(--signal-edge,#9a7200);border-radius:var(--radius,3px);background:var(--signal,#ffc61a);color:var(--ink,#111a24);font-size:0.9375rem;font-weight:700;cursor:pointer}.ds-action:hover{background:var(--signal-hover,#ffd54d)}.ds-action:focus-visible{outline:2px solid var(--blue,#123a6b);outline-offset:2px}.ds-action:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Every secondary command on stock: Cancel, Paste, Choose file, Try an example.",
+      "html": "<button class=\"ds-plain\">Cancel</button>",
+      "css": ".ds-plain{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--rule,#c5cdd5);border-radius:var(--radius,3px);background:var(--stock,#fff);color:var(--ink,#111a24);font-size:0.9375rem;font-weight:600;cursor:pointer}.ds-plain:hover{border-color:var(--ink-3,#5a6573)}.ds-plain:focus-visible{outline:2px solid var(--blue,#123a6b);outline-offset:2px}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Inline commands in prose: open the logs, show all patterns, take a link down (danger variant).",
+      "html": "<button class=\"ds-text\">Show all patterns</button> <button class=\"ds-text ds-danger\">Take the link down</button>",
+      "css": ".ds-text{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;padding:0;border:0;background:none;color:var(--blue,#123a6b);font-size:0.9375rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}.ds-text:hover{text-decoration-thickness:2px}.ds-text:focus-visible{outline:2px solid var(--blue,#123a6b);outline-offset:2px}.ds-danger{color:var(--error,#c42430)}"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "button-rail",
+      "description": "The 56px timetable-blue rail: wordmark with its change rule, rail buttons, the action at the far end.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-logo\"><svg viewBox=\"0 0 28 20\" width=\"28\" height=\"20\" aria-hidden=\"true\"><rect x=\"1\" y=\"11\" width=\"3\" height=\"8\" fill=\"currentColor\" opacity=\"0.55\"/><rect x=\"6\" y=\"8\" width=\"3\" height=\"11\" fill=\"currentColor\" opacity=\"0.55\"/><rect x=\"11\" y=\"12\" width=\"3\" height=\"7\" fill=\"currentColor\" opacity=\"0.55\"/><rect x=\"16.5\" y=\"0\" width=\"2\" height=\"20\" fill=\"#ffc61a\"/><rect x=\"21\" y=\"4\" width=\"3\" height=\"15\" fill=\"currentColor\"/><rect x=\"25\" y=\"9\" width=\"3\" height=\"10\" fill=\"currentColor\"/></svg>Tidemark</span><button class=\"ds-rail-btn\">Open logs</button><button class=\"ds-rail-btn\">Examples</button></nav>",
+      "css": ".ds-rail{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px 0 20px;background:var(--blue,#123a6b);color:var(--blue-ink,#fff)}.ds-logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.1875rem;letter-spacing:-0.01em;margin-right:12px}.ds-rail-btn{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:inline-flex;align-items:center;height:36px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius,3px);background:none;color:var(--blue-ink,#fff);font-size:0.9375rem;font-weight:600;cursor:pointer}.ds-rail-btn:hover{background:var(--blue-2,#1d4f8c)}.ds-rail-btn:focus-visible{outline:2px solid var(--signal,#ffc61a);outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text input on stock with an ink-3 outline; used for the Gemini key, the deploy moment and search.",
+      "html": "<label class=\"ds-field\">Gemini API key<input placeholder=\"Paste your key\"><small>Stays in this browser.</small></label>",
+      "css": ".ds-field{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:grid;gap:5px;font-size:0.9375rem;font-weight:600;color:var(--ink,#111a24)}.ds-field input{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;height:36px;padding:0 10px;border:1px solid var(--ink-3,#5a6573);border-radius:var(--radius,3px);background:var(--stock,#fff);font-size:0.9375rem;font-weight:400}.ds-field input:focus-visible{outline:2px solid var(--blue,#123a6b);outline-offset:2px}.ds-field small{font-weight:400;color:var(--ink-3,#5a6573);font-size:0.8125rem}"
+    },
+    {
+      "name": "Segmented Filter",
+      "kind": "chip",
+      "refersTo": "segmented-selected",
+      "description": "Changed / All patterns, each half carrying its count.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">Changed 6</button><button role=\"radio\" aria-checked=\"false\">All patterns 8</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--ink-3,#5a6573);border-radius:var(--radius,3px);overflow:hidden;background:var(--stock,#fff)}.ds-seg button{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;height:32px;padding:0 12px;border:0;background:none;font-size:0.9375rem;font-weight:600;color:var(--ink-2,#3c4856);cursor:pointer}.ds-seg button+button{border-left:1px solid var(--ink-3,#5a6573)}.ds-seg button[aria-checked=true]{background:var(--blue,#123a6b);color:var(--blue-ink,#fff)}.ds-seg button[aria-checked=false]:hover{background:var(--blue-tint,#e8eef6)}.ds-seg button:focus-visible{outline:2px solid var(--blue,#123a6b);outline-offset:-3px}"
+    },
+    {
+      "name": "Change Marks",
+      "kind": "chip",
+      "refersTo": "change-mark",
+      "description": "Printed change words in boxed tabs, filled from the fixed ramp; New reversed, New values dashed, Withdrawn struck.",
+      "html": "<span class=\"ds-mark ds-new\">New</span> <span class=\"ds-mark ds-p1\">More often</span> <span class=\"ds-mark ds-n1\">Less often</span> <span class=\"ds-mark ds-p2 ds-values\">New values</span> <span class=\"ds-mark ds-n2 ds-gone\">Withdrawn</span> <span class=\"ds-mark ds-steady\">Steady</span>",
+      "css": ".ds-mark{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:inline-block;padding:1px 6px 0;border:1.5px solid var(--ink,#111a24);border-radius:2px;font-size:0.75rem;font-weight:800;line-height:1.5;white-space:nowrap;background:var(--stock,#fff);color:var(--ink,#111a24)}.ds-p2{background:var(--tint-p2,#ece3f7)}.ds-p1{background:var(--tint-p1,#f6f1fb)}.ds-n1{background:var(--tint-n1,#edf7f7)}.ds-n2{background:var(--tint-n2,#dbefef)}.ds-new{background:var(--ink,#111a24);color:var(--stock,#fff)}.ds-gone{text-decoration:line-through}.ds-values{border-style:dashed}.ds-steady{border-color:var(--rule,#c5cdd5);color:var(--ink-3,#5a6573);font-weight:600}"
+    },
+    {
+      "name": "Change Row",
+      "kind": "custom",
+      "refersTo": "row-selected",
+      "description": "One timetable row: level square and word, change mark, mono pattern with Overpass slot boxes, right-aligned rate with its magnitude bar.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Level</th><th>Change</th><th>Pattern</th><th class=\"r\">After /min</th></tr></thead><tbody><tr class=\"sel\"><td><span class=\"ds-level\"><i></i>Error</span></td><td><span class=\"ds-m\">New</span></td><td><code>cache read timed out after <span class=\"ds-slot\">duration</span></code></td><td class=\"r\"><b>423</b><span class=\"ds-mag\"></span></td></tr><tr><td><span class=\"ds-level warn\"><i></i>Warn</span></td><td><span class=\"ds-m p1\">More often</span></td><td><code>payment provider timed out, retrying order=<span class=\"ds-slot\">number</span></code></td><td class=\"r\"><b>74.3</b><span class=\"ds-mag\"></span></td></tr></tbody></table>",
+      "css": ".ds-table{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;border-collapse:collapse;width:100%;font-size:0.9375rem;font-variant-numeric:tabular-nums;background:var(--stock,#fff);color:var(--ink,#111a24)}.ds-table th{background:var(--blue,#123a6b);color:var(--blue-ink,#fff);font-size:0.8125rem;font-weight:700;text-align:left;padding:7px 10px}.ds-table td{padding:8px 10px;border-bottom:1px solid var(--rule-soft,#e6eaee);vertical-align:top}.ds-table tr:hover td{background:#f6f8fa}.ds-table tr.sel td{background:var(--blue-tint,#e8eef6)}.ds-table .r{text-align:right}.ds-table b{font-weight:600;display:block}.ds-mag{display:inline-block;height:3px;width:28px;background:var(--ink-3,#5a6573)}.ds-table code{font-family:'Overpass Mono',ui-monospace,Menlo,monospace;font-size:0.875rem;line-height:1.5}.ds-slot{display:inline-block;margin:0 1px;padding:0 5px;border:1px solid var(--rule,#c5cdd5);border-radius:2px;background:var(--platform,#e3e7eb);font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;font-size:0.75rem;font-weight:600;color:var(--ink-2,#3c4856)}.ds-level{display:inline-flex;align-items:center;gap:6px;font-size:0.8125rem;font-weight:600}.ds-level i{width:10px;height:10px;background:var(--error,#c42430)}.ds-level.warn i{background:var(--warn,#b26b00)}.ds-level.warn{color:var(--ink-2,#3c4856)}.ds-m{display:inline-block;padding:1px 6px 0;border:1.5px solid var(--ink,#111a24);border-radius:2px;font-size:0.75rem;font-weight:800;line-height:1.5;background:var(--ink,#111a24);color:var(--stock,#fff)}.ds-m.p1{background:var(--tint-p1,#f6f1fb);color:var(--ink,#111a24)}"
+    },
+    {
+      "name": "Change Rule Timeline",
+      "kind": "custom",
+      "refersTo": "timeline",
+      "description": "Bars before the change in bar grey, after it in the row ramp step, the ink change rule with a stock gap; the header grip in single-file mode.",
+      "html": "<div class=\"ds-tl\"><svg viewBox=\"0 0 200 56\" preserveAspectRatio=\"none\" width=\"100%\" height=\"56\"><g fill=\"#b4bdc6\"><rect x=\"0\" y=\"22\" width=\"9\" height=\"34\"/><rect x=\"10\" y=\"18\" width=\"9\" height=\"38\"/><rect x=\"20\" y=\"24\" width=\"9\" height=\"32\"/><rect x=\"30\" y=\"20\" width=\"9\" height=\"36\"/><rect x=\"40\" y=\"16\" width=\"9\" height=\"40\"/><rect x=\"50\" y=\"22\" width=\"9\" height=\"34\"/><rect x=\"60\" y=\"19\" width=\"9\" height=\"37\"/><rect x=\"70\" y=\"21\" width=\"9\" height=\"35\"/><rect x=\"80\" y=\"17\" width=\"9\" height=\"39\"/></g><g fill=\"#5b2a91\"><rect x=\"102\" y=\"10\" width=\"9\" height=\"46\"/><rect x=\"112\" y=\"6\" width=\"9\" height=\"50\"/><rect x=\"122\" y=\"12\" width=\"9\" height=\"44\"/><rect x=\"132\" y=\"8\" width=\"9\" height=\"48\"/><rect x=\"142\" y=\"4\" width=\"9\" height=\"52\"/><rect x=\"152\" y=\"9\" width=\"9\" height=\"47\"/><rect x=\"162\" y=\"7\" width=\"9\" height=\"49\"/><rect x=\"172\" y=\"11\" width=\"9\" height=\"45\"/><rect x=\"182\" y=\"5\" width=\"9\" height=\"51\"/></g><line x1=\"100\" x2=\"100\" y1=\"0\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"6\" vector-effect=\"non-scaling-stroke\"/><line x1=\"100\" x2=\"100\" y1=\"0\" y2=\"56\" stroke=\"#111a24\" stroke-width=\"2\" vector-effect=\"non-scaling-stroke\"/></svg><span class=\"ds-grip\" tabindex=\"0\" role=\"slider\" aria-label=\"Change moment\" aria-valuenow=\"50\"></span></div>",
+      "css": ".ds-tl{position:relative;padding-top:18px;background:var(--stock,#fff)}.ds-tl svg{display:block}.ds-grip{position:absolute;top:0;left:50%;margin-left:-7px;width:14px;height:18px;background:var(--blue,#123a6b);border-radius:2px;box-shadow:inset 0 0 0 2px var(--signal,#ffc61a);cursor:ew-resize}.ds-grip:hover,.ds-grip:focus-visible{outline:none;background:var(--signal,#ffc61a);box-shadow:inset 0 0 0 2px var(--blue,#123a6b)}"
+    },
+    {
+      "name": "Verdict Band and Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "The reversed Check first lead with the one thing to check, and the inspector tab strip with its signal underline.",
+      "html": "<div class=\"ds-verdict\"><span class=\"ds-lead\">Check first</span><button class=\"ds-vlink\"><b>New error:</b> <code>cache read timed out after</code></button></div><div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Pattern</button><button role=\"tab\" aria-selected=\"false\">Lines</button><button role=\"tab\" aria-selected=\"false\">Explain</button></div>",
+      "css": ".ds-verdict{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;display:flex;border-top:1px solid var(--rule,#c5cdd5);border-bottom:1px solid var(--rule,#c5cdd5);background:var(--stock,#fff);font-size:0.9375rem}.ds-lead{display:flex;align-items:center;padding:9px 16px 9px 22px;background:var(--blue,#123a6b);color:var(--blue-ink,#fff);font-weight:800}.ds-vlink{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;flex:1;text-align:left;padding:9px 14px;border:0;background:none;font-size:0.9375rem;font-weight:700;color:var(--ink,#111a24);cursor:pointer}.ds-vlink code{font-family:'Overpass Mono',ui-monospace,monospace;font-weight:400}.ds-vlink:hover{background:var(--blue-tint,#e8eef6)}.ds-tabs{display:flex;background:var(--blue,#123a6b)}.ds-tabs button{font-family: Overpass, 'Helvetica Neue', Arial, sans-serif;height:40px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--blue-ink-2,#c9d6e6);font-size:0.9375rem;font-weight:700;cursor:pointer}.ds-tabs button[aria-selected=true]{color:var(--blue-ink,#fff);border-bottom-color:var(--signal,#ffc61a)}.ds-tabs button:hover{color:var(--blue-ink,#fff)}.ds-tabs button:focus-visible{outline:2px solid var(--signal,#ffc61a);outline-offset:-4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Change Notice",
+    "overview": "Tidemark reads as the sheet a railway operator posts when the timetable changes: white notice stock pinned on a cool platform grey, the operator's deep timetable blue across the top rail and every table head, and a printed list of services that are new, withdrawn, running more or less often, or calling at new stations. Log patterns are the services. The page is dense in the way a timetable is dense: tabular figures in strict right-aligned columns, a hairline under every row, and words in boxed tabs where a dashboard would use colour.\n\nThe one signature device is the change rule: a single vertical rule, drawn in ink with a gap of stock on each side, standing at the change moment in every timeline on the page, from the header's volume chart down to each row's onset strip. In single-file mode the header's rule carries a blue grip and can be dragged or moved with the arrow keys, and the whole notice re-times. The wordmark and favicon draw the same rule in signal yellow among before and after bars.\n\nThe surface is flat. Depth comes from the stock sheet sitting on the platform and from reversed blue bands, not from shadows; only the menu and the panels that open under the rail cast one. Motion is close to absent: a linear progress meter while a file is read, and nothing else.",
+    "keyCharacteristics": [
+      "White stock sheet inset on a platform-grey ground; deep timetable blue rail, table heads, verdict lead and tab strip.",
+      "Overpass for the interface with tabular figures everywhere; Overpass Mono only for log text.",
+      "Change kinds are printed words in boxed tabs, graded on one fixed five-step ramp (teal for less, violet for more).",
+      "Levels are a small square with the level written beside it: red error, amber warn, grey info.",
+      "One shared change rule across every timeline; draggable in single-file mode.",
+      "One signal-yellow action per surface."
+    ],
+    "rules": [
+      {
+        "name": "The One Ramp Rule",
+        "body": "Change is graded on the fixed five steps from step-n2 to step-p2 and their tints, never on a free colour scale, and the ramp shares no hue with a level colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word First Rule",
+        "body": "No change kind or level is carried by colour alone: every mark is a printed word, every level square has its level written beside it, and withdrawn is struck through.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Action Rule",
+        "body": "Signal yellow fills one button per surface, the thing to do next. Every other pressable thing is a plain stock button, a rail button or an underlined text button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Content Rule",
+        "body": "Overpass Mono appears only on text that came out of a log: patterns, example lines, slot values, pasted input. File names, times, counts and slot placeholders are Overpass.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "The body sets tabular figures globally; every count, rate and time lines up in right-aligned columns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Axis Rule",
+        "body": "Every timeline on the page uses the same time axis and draws the change rule at the same fraction; a row's onset strip is read against the header's.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing on the sheet itself casts a shadow; only a menu or a panel opened from the rail does.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every change on the five-step ramp (step-n2 to step-p2) with its tint, and pair it with a printed word.",
+      "**Do** write the level beside its square; keep warn amber to the square.",
+      "**Do** set every count, rate and time in tabular figures, right-aligned in its column.",
+      "**Do** draw the change rule at the same moment in every timeline, in ink with a stock gap.",
+      "**Do** keep withdrawn patterns listed, struck through, with their last-seen time.",
+      "**Do** use reversed blue bands (white on blue) for table heads and section leads.",
+      "**Do** keep Overpass Mono to log text and Overpass for everything Tidemark writes."
+    ],
+    "donts": [
+      "**Don't** use more than one signal-yellow action in a surface, or yellow on data.",
+      "**Don't** grade change with a free colour scale, or reuse a ramp hue for a level or a notice.",
+      "**Don't** use red or amber for change: they belong to levels.",
+      "**Don't** cast shadows on the sheet; only a menu or rail panel lifts.",
+      "**Don't** round beyond 3px.",
+      "**Don't** hide a gone pattern: withdraw it."
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 /* Tidemark: the timetable change notice. White notice stock on a cool platform
    grey, the operator's timetable blue for the rail and the table head bands,
-   and one signal yellow for whatever can be pressed. */
+   and one signal yellow for the main action on each surface (and the rule in
+   the wordmark). */
 
 :root {
   /* Ground and stock */
@@ -59,6 +60,11 @@
   --text-3: 2rem;
 
   --radius: 3px;
-  --row: 34px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-tag: 2px;         /* inline tags: marks, slot boxes, value chips */
+
+  /* Depth: only menus and the panels below the rail lift off the sheet */
+  --row-hover: #f6f8fa;
+  --shadow-menu: 0 10px 28px rgb(17 26 36 / 0.18), 0 2px 6px rgb(17 26 36 / 0.08);
+  --shadow-panel: 0 8px 18px rgb(17 26 36 / 0.08);
+  --veil: rgb(18 58 107 / 0.86);   /* the blue, over the page while files are dragged in */
 }
