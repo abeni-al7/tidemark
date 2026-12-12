@@ -3,3 +3,18 @@ dist/
 *.log.gz
 .impeccable/review/
 .vercel/
+
+# kept out of the repo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.rederive/
+coverage/
+*.tsbuildinfo
+.impeccable/questions/
+.impeccable/mocks/
+**/.impeccable/questions/
+**/.impeccable/mocks/
+**/.impeccable/review/
