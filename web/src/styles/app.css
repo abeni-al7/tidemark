@@ -296,10 +296,10 @@ kbd {
   z-index: 5;
 }
 
-.share-panel {
-  max-width: 640px;
-  margin-left: auto;
-  border-left: 1px solid var(--rule);
+.share-panel > p,
+.share-panel > .check,
+.share-panel > .link-row {
+  max-width: 70ch;
 }
 
 .open-panel h2,
@@ -376,7 +376,7 @@ kbd {
 }
 
 .drop-name {
-  font-family: var(--font-log);
+  font-weight: 600;
   color: var(--ink);
   word-break: break-all;
 }
@@ -648,7 +648,7 @@ kbd {
 }
 
 .window-name {
-  font-family: var(--font-log);
+  font-weight: 600;
   font-size: var(--text--1);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -685,8 +685,13 @@ kbd {
 }
 
 .timeline-rule {
-  stroke: var(--blue);
+  stroke: var(--ink);
   stroke-width: 2;
+}
+
+.timeline-rule-gap {
+  stroke: var(--stock);
+  stroke-width: 6;
 }
 
 .rule-track {
@@ -974,8 +979,33 @@ kbd {
   margin-top: 2px;
 }
 
-.c-onset .timeline-rule {
-  stroke-width: 1.5;
+.inline-onset,
+.rate-was {
+  display: none;
+}
+
+.first-seen {
+  font-size: var(--text--1);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.mag-key {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.mag-key span {
+  display: inline-grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.facts .rate {
+  justify-items: end;
 }
 
 /* ---- marks */
@@ -1045,7 +1075,7 @@ kbd {
 
 .level-error .level-square { background: var(--error); }
 .level-warn .level-square { background: var(--warn); }
-.level-info .level-square { background: var(--blue); }
+.level-info .level-square { background: var(--info); }
 .level-error { color: var(--ink); }
 
 .list-empty {
@@ -1348,7 +1378,7 @@ kbd {
 
 /* ---- narrow screens: the page scrolls as one, inspector below the list */
 
-@media (max-width: 980px) {
+@media (max-width: 1200px) {
   .app {
     height: auto;
     min-height: 100%;
@@ -1356,11 +1386,6 @@ kbd {
 
   .sheet {
     flex: none;
-  }
-
-  .notice {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'title' 'windows' 'volume' 'verdict';
   }
 
   .body {
@@ -1377,9 +1402,29 @@ kbd {
     border-bottom: 1px solid var(--rule);
   }
 
-  .changes .c-onset,
   .keys {
     display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .notice {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'windows' 'volume' 'verdict';
+  }
+
+  .changes .c-onset {
+    display: none;
+  }
+
+  .inline-onset {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .inline-onset .timeline {
+    width: 100%;
+    height: 22px;
   }
 
   .drops,
@@ -1466,6 +1511,17 @@ kbd {
   }
 
   .changes .c-before {
+    display: none;
+  }
+
+  .rate-was {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .mag-key {
     display: none;
   }
 

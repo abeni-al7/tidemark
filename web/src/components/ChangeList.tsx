@@ -47,6 +47,7 @@ export function ChangeList({ rows, unit, cut, gap, selected, onSelect, filter, o
           <span className="visually-hidden">Find a pattern</span>
           <input type="search" value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Find a pattern" />
         </label>
+        <MagnitudeKey unit={unit} />
         <span className="keys" aria-hidden="true">
           <kbd>j</kbd> <kbd>k</kbd> to move
         </span>
@@ -130,7 +131,7 @@ function PatternRow({ row: r, unit, cut, gap, selected, onSelect, divider, ref }
           </th>
         </tr>
       )}
-      <tr ref={ref} className={`row${selected ? ' selected' : ''}${withdrawn ? ' withdrawn' : ''}`} aria-selected={selected} onClick={() => onSelect(r.id)}>
+      <tr ref={ref} className={`row${selected ? ' selected' : ''}${withdrawn ? ' withdrawn' : ''}`} onClick={() => onSelect(r.id)}>
         <td className="c-level">
           <LevelMark level={r.level} />
         </td>
@@ -141,6 +142,9 @@ function PatternRow({ row: r, unit, cut, gap, selected, onSelect, divider, ref }
           <button type="button" className="row-open" onClick={() => onSelect(r.id)} aria-current={selected ? 'true' : undefined}>
             <Template text={r.template} className={withdrawn ? 'struck' : ''} />
           </button>
+          <span className="inline-onset">
+            <Timeline values={r.timeline} cut={cut} step={r.step} height={22} gap={gap} label={`${r.counts[0]} lines before, ${r.counts[1]} after`} />
+          </span>
           {fresh.length > 0 && !r.provisional && (
             <span className="fresh">
               {fresh.map((s) => (
@@ -158,7 +162,7 @@ function PatternRow({ row: r, unit, cut, gap, selected, onSelect, divider, ref }
           )}
         </td>
         <td className="c-rate c-before">
-          <Rate value={r.rates[0]} unit={unit} />
+          {r.kind === 'new' && r.firstSeen[1] !== null ? <span className="first-seen">from {at(r.firstSeen[1]).slice(0, 8)}</span> : <Rate value={r.rates[0]} unit={unit} />}
         </td>
         <td className="c-rate">
           {withdrawn && r.lastSeen[0] !== null ? (
@@ -168,6 +172,7 @@ function PatternRow({ row: r, unit, cut, gap, selected, onSelect, divider, ref }
           ) : (
             <Rate value={r.rates[1]} unit={unit} />
           )}
+          <span className="rate-was">{r.kind === 'new' ? 'new' : `was ${rate(r.rates[0], unit).replace(/\/(min|1k lines)$/, '')}`}</span>
         </td>
         <td className="c-onset">
           <Timeline values={r.timeline} cut={cut} step={r.step} height={24} gap={gap} label={`${r.counts[0]} lines before, ${r.counts[1]} after`} />
@@ -177,11 +182,28 @@ function PatternRow({ row: r, unit, cut, gap, selected, onSelect, divider, ref }
   )
 }
 
-export function Rate({ value, unit }: { value: number; unit: Unit }) {
+// The printed key for the rate bars: the same five widths wherever a rate shows.
+function MagnitudeKey({ unit }: { unit: Unit }) {
+  const steps = unit === 'minute' ? ['<1', '1+', '10+', '100+', '1k+'] : ['<10', '10+', '100+', '1k+', '10k+']
+  return (
+    <span className="mag-key" aria-hidden="true">
+      {steps.map((label, i) => (
+        <span key={label}>
+          <span className={`mag mag-${i + 1}`} />
+          {label}
+        </span>
+      ))}
+      <span>{unit === 'minute' ? 'per min' : 'per 1k lines'}</span>
+    </span>
+  )
+}
+
+export function Rate({ value, unit, full }: { value: number; unit: Unit; full?: boolean }) {
   const m = magnitude(value, unit)
+  const text = rate(value, unit)
   return (
     <span className="rate">
-      <span className="num">{rate(value, unit).replace(/\/(min|1k lines)$/, '')}</span>
+      <span className="num">{full ? text : text.replace(/\/(min|1k lines)$/, '')}</span>
       <span className={`mag mag-${m}`} aria-hidden="true" />
     </span>
   )

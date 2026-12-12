@@ -30,18 +30,20 @@
   /* Levels: a square before the pattern, with the level written beside it */
   --error: #c42430;          /* 5.8:1 on stock */
   --warn: #b26b00;           /* 4.2:1 on stock: a square, never body text */
+  --info: #6b7684;           /* 4.6:1 on stock */
 
-  /* The fixed five-step change ramp, from withdrawn to new. Strong steps draw
-     bars after the change (3:1 or more on stock); tints fill the change marks. */
-  --step-n2: #1c5c96;
-  --step-n1: #4f8bc0;
+  /* The fixed five-step change ramp, from withdrawn to new: teal for less,
+     violet for more, so no step shares a hue with a level square. Strong steps
+     draw bars after the change (3:1 or more on stock); tints fill the marks. */
+  --step-n2: #0f6b6b;
+  --step-n1: #3f9a9a;
   --step-0: #8592a0;
-  --step-p1: #c96a1e;
-  --step-p2: #b2361c;
-  --tint-n2: #d6e5f3;
-  --tint-n1: #e9f1f9;
-  --tint-p1: #fbe9d8;
-  --tint-p2: #f6d9d1;
+  --step-p1: #8a63c2;
+  --step-p2: #5b2a91;
+  --tint-n2: #dbefef;
+  --tint-n1: #edf7f7;
+  --tint-p1: #f6f1fb;
+  --tint-p2: #ece3f7;
 
   /* Bars before the change */
   --bar: #b4bdc6;

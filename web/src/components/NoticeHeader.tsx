@@ -18,6 +18,13 @@ interface Props {
 
 export function NoticeHeader({ report, rows, cut, splitAt, onDrag, onRelease, busy, onSelect }: Props) {
   const [b, a] = report.windows
+  // Every line belongs to one pattern, so the rows' counts are the windows'
+  // line counts, including while the rule is being dragged.
+  const lines: [number, number] = [0, 0]
+  for (const r of rows) {
+    lines[0] += r.counts[0]
+    lines[1] += r.counts[1]
+  }
   const changes = rows.filter((r) => isChange(r.kind))
   const kinds = (['new', 'values', 'withdrawn', 'more', 'less'] as const)
     .map((k) => [k, changes.filter((r) => r.kind === k).length] as const)
@@ -56,8 +63,8 @@ export function NoticeHeader({ report, rows, cut, splitAt, onDrag, onRelease, bu
       </div>
 
       <dl className="windows">
-        <Window label={report.split !== null ? 'Before the rule' : 'Before'} name={report.split !== null ? '' : b.label} lines={b.lines} start={b.start} end={splitAt ?? b.end} />
-        <Window label={report.split !== null ? 'After the rule' : 'After'} name={report.split !== null ? '' : a.label} lines={a.lines} start={splitAt ?? a.start} end={a.end} />
+        <Window label={report.split !== null ? 'Before the rule' : 'Before'} name={report.split !== null ? '' : b.label} lines={lines[0]} start={b.start} end={splitAt ?? b.end} />
+        <Window label={report.split !== null ? 'After the rule' : 'After'} name={report.split !== null ? '' : a.label} lines={lines[1]} start={splitAt ?? a.start} end={a.end} />
       </dl>
 
       <div className={`volume${draggable ? ' draggable' : ''}`}>

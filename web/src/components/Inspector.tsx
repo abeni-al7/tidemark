@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { count, KIND_WORDS, rate, type Report, type SlotReport } from '@tidemark/core'
+import { count, KIND_WORDS, type Report, type SlotReport } from '@tidemark/core'
 import { ChangeMark, LevelMark } from './Marks.tsx'
 import { Template } from './Template.tsx'
 import { Timeline } from './Timeline.tsx'
 import { Explain } from './Explain.tsx'
+import { Rate } from './ChangeList.tsx'
 import type { Row } from '../lib/rows.ts'
 import { at } from '../lib/time.ts'
 
@@ -97,8 +98,12 @@ function PatternView({ report, row: r, cut }: { report: Report; row: Row; cut: n
           </tr>
           <tr>
             <th scope="row">Rate</th>
-            <td className="num">{rate(r.rates[0], unit)}</td>
-            <td className="num">{rate(r.rates[1], unit)}</td>
+            <td className="num">
+              <Rate value={r.rates[0]} unit={unit} full />
+            </td>
+            <td className="num">
+              <Rate value={r.rates[1]} unit={unit} full />
+            </td>
           </tr>
           <tr>
             <th scope="row">First seen</th>
@@ -128,7 +133,7 @@ function PatternView({ report, row: r, cut }: { report: Report; row: Row; cut: n
         <section className="slots" aria-label="Values in each slot">
           <h2>Values</h2>
           {r.slots.map((s) => (
-            <Slot key={s.position} slot={s} />
+            <Slot key={s.position} slot={s} after={wordBefore(r.template, s.position)} />
           ))}
         </section>
       )}
@@ -156,9 +161,19 @@ function PatternView({ report, row: r, cut }: { report: Report; row: Row; cut: n
 
 const KIND_NAMES: Record<string, string> = { NUM: 'number', DUR: 'duration', TIME: 'time', UUID: 'uuid', HEX: 'hex id', IP: 'address', EMAIL: 'email', value: 'value' }
 
-function Slot({ slot: s }: { slot: SlotReport }) {
+// The literal word in front of a slot, to tell same-type slots apart.
+function wordBefore(template: string, position: number): string {
+  const tokens = template.split(' ')
+  for (let i = position - 1; i >= 0; i--) {
+    const t = tokens[i]!
+    if (!/<[A-Z*]+>/.test(t)) return t.replace(/[=:,]+$/, '')
+  }
+  return ''
+}
+
+function Slot({ slot: s, after }: { slot: SlotReport; after: string }) {
   const kindName = KIND_NAMES[s.kind] ?? s.kind
-  const name = s.name || kindName
+  const name = s.name || (after ? `${kindName} after “${after}”` : kindName)
   if (s.varied) {
     return (
       <div className="slot">

@@ -24,15 +24,18 @@ export function Timeline({ values, cut, step, height, gap, className, label }: T
   const W = 400
   const bw = W / n
   const cutX = cut * W
+  // Bars stop below the top so the rule visibly runs past them.
+  const top = 4
   return (
     <svg className={`timeline ${className ?? ''}`} viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" role="img" aria-label={label} height={height}>
       {values.map((v, i) => {
         if (!v) return null
-        const h = Math.max(1, (v / max) * (height - 2))
+        const h = Math.max(1, (v / max) * (height - top))
         const x = i * bw
         const after = x + bw / 2 >= cutX
         return <rect key={i} x={x + (gap ? (after ? 1.5 : -0.5) : 0)} y={height - h} width={Math.max(bw - 1, 0.8)} height={h} fill={after ? STEP_VAR[String(step) as keyof typeof STEP_VAR] : 'var(--bar)'} />
       })}
+      <line className="timeline-rule-gap" x1={cutX} x2={cutX} y1={0} y2={height} vectorEffect="non-scaling-stroke" />
       <line className="timeline-rule" x1={cutX} x2={cutX} y1={0} y2={height} vectorEffect="non-scaling-stroke" />
     </svg>
   )
